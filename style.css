@@ -1,0 +1,205 @@
+/* Reseteo y Tipografía Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #ffe5ec;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    font-family: 'Quicksand', sans-serif; /* Fuente redondeada para textos */
+    overflow: hidden; /* Evita tirones al hacer scroll en el celular */
+}
+/* Tarjeta Central con animación y SCROLL HABILITADO */
+.contenedor-movil {
+    background: white;
+    width: 90%;
+    max-width: 400px;
+    padding: 40px 20px;
+    border-radius: 35px;
+    box-shadow: 0 20px 40px rgba(255, 77, 109, 0.15);
+    animation: entradaSuave 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    opacity: 0;
+    transform: translateY(40px);
+    
+    /* ESTAS DOS LÍNEAS PERMITEN EL SCROLL EN EL CELULAR */
+    max-height: 85vh; /* La tarjeta nunca será más alta que el celular */
+    overflow-y: auto; /* Habilita el deslizamiento vertical */
+}
+
+/* Oculta la barrita gris del scroll para que se siga viendo UX Premium */
+.contenedor-movil::-webkit-scrollbar {
+    display: none;
+}
+
+/* Títulos con fuente estilo Burbuja */
+h1 {
+    font-family: 'Fredoka', sans-serif;
+    color: #ff4d6d;
+    font-size: 32px;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+
+.subtitulo {
+    color: #888;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 35px;
+}
+
+/* Imagen con efecto de flotar (Respiración) */
+.imagen-placeholder {
+    font-size: 80px;
+    background: linear-gradient(135deg, #ffb3c6, #ff8fa3); /* Degradado suave */
+    width: 160px;
+    height: 160px;
+    line-height: 160px;
+    border-radius: 50%; /* Círculo perfecto */
+    margin: 0 auto 40px auto;
+    box-shadow: 0 15px 25px rgba(255, 143, 163, 0.4);
+    animation: flotar 3s ease-in-out infinite; /* Animación infinita */
+}
+
+/* Botón Premium */
+button {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #ff4d6d, #c9184a);
+    color: white;
+    border: none;
+    padding: 18px 30px;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 40px; /* Súper redondeado */
+    cursor: pointer;
+    width: 100%;
+    box-shadow: 0 8px 20px rgba(201, 24, 74, 0.3);
+    /* Transición súper fluida para el toque del celular */
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); 
+}
+
+/* Efecto al tocar el botón en el celular */
+button:active {
+    transform: scale(0.92); /* Se hunde un poco más */
+    box-shadow: 0 2px 10px rgba(201, 24, 74, 0.2); /* La sombra se reduce */
+}
+
+/* --- ANIMACIONES CLAVE (LA MAGIA) --- */
+
+/* 1. Entrada de la tarjeta */
+@keyframes entradaSuave {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 2. Movimiento de la imagen */
+@keyframes flotar {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); } /* Sube 15 píxeles */
+    100% { transform: translateY(0); }
+}
+
+/* Estilos del mensaje final */
+.oculto { display: none; }
+
+#mensajeOculto {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 2px solid #ffe5ec; /* Línea más limpia que la punteada */
+    animation: entradaSuave 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+#mensajeOculto h2 {
+    font-family: 'Fredoka', sans-serif;
+    color: #c9184a;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+/* --- MAGIA DE TRANSICIÓN ENTRE PANTALLAS (UX Premium) --- */
+.pantalla {
+    position: absolute; /* Pone una pantalla encima de otra */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1); /* Movimiento Apple */
+}
+
+/* Estado de la pantalla que se está viendo */
+.activa {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    pointer-events: auto; /* Permite tocar los botones */
+}
+
+/* Estado de la pantalla oculta (esperando a la derecha) */
+.inactiva {
+    opacity: 0;
+    transform: translateX(100px) scale(0.95); /* Se esconde un poco más pequeña y a la derecha */
+    pointer-events: none; /* Evita toques fantasma */
+}
+
+/* --- ESTILOS DE LA PANTALLA 2 --- */
+.texto-bonito {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* Botón secundario (Más sutil) */
+.btn-secundario {
+    background: #ffe5ec;
+    color: #c9184a;
+    margin-top: 15px;
+    box-shadow: none;
+    border: 2px solid #ffb3c6;
+}
+
+/* Carrusel Horizontal de Fotos (¡Súper nativo en celular!) */
+.carrusel-fotos {
+    display: flex;
+    overflow-x: auto; /* Permite hacer scroll horizontal */
+    gap: 15px; /* Espacio entre fotos */
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    /* Comportamiento táctil premium (Scroll Snap) */
+    scroll-snap-type: x mandatory; 
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Oculta la barra de scroll horizontal para que se vea limpio */
+.carrusel-fotos::-webkit-scrollbar {
+    display: none;
+}
+
+/* --- MAGIA DE LAS FOTOS --- */
+/* La cajita que encierra la foto */
+.foto-placeholder {
+    min-width: 140px; 
+    height: 180px;    
+    border-radius: 15px; 
+    scroll-snap-align: center; 
+    box-shadow: 0 5px 15px rgba(255, 143, 163, 0.3);
+    
+    /* Estas 3 propiedades evitan que la foto se desborde */
+    overflow: hidden; 
+    position: relative; 
+    flex-shrink: 0; 
+}
+
+/* La imagen en sí misma */
+.foto-placeholder img {
+    width: 100%;  
+    height: 100%; 
+    object-fit: cover; /* RECORTA la foto, no la estira */
+    display: block; 
+}
